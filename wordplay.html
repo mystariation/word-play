@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Play: English games</title>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#fff;--ink:#14285a;--rule:#cfe0f5;--margin:#e0525c;--ok:#14794a;--bad:#b3232f;--hi:#ffe66b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#101b36;--ink:#eef3ff;--rule:#26365e;--margin:#ff7a84;--ok:#5fd69b;--bad:#ff8c96;--hi:#6b5a00}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Andika,Verdana,sans-serif;color:var(--ink);line-height:32px;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+main{max-width:640px;margin:auto;min-height:100vh;padding:32px 16px 32px 28px;border-left:3px solid var(--margin)}
+h1{font-size:2.4rem;line-height:64px;margin:0}
+p{margin:0 0 32px}
+button{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:6px 14px;cursor:pointer}
+button:focus-visible{outline:4px solid var(--margin)}
+button[aria-pressed=true]{background:var(--hi)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.stack{display:grid;gap:8px;margin-bottom:32px}
+.stack button{text-align:left}
+.q{font-size:1.3rem;font-weight:700}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<h1>Word Play</h1>
+<p>Pick your level, then pick a game.</p>
+<div class="row" id="levels"></div>
+<div class="row" id="games"></div>
+<section id="play" aria-live="polite"></section>
+</main>
+<script>
+// TEACHER: edit the questions here.
+// vocab: [word, meaning] | grammar: [sentence, correct, wrong, wrong] | build: full sentence
+const DATA={
+"Year 8":{
+vocab:[["ancient","very old"],["brave","not afraid of danger"],["enormous","very big"],["generous","happy to give"],["journey","a trip from one place to another"],["protect","to keep safe"],["curious","wanting to know"],["polluted","made dirty and harmful"]],
+grammar:[["She ___ to school every day.","walks","walk","walking"],["They ___ football yesterday.","played","play","plays"],["Look! The baby ___.","is sleeping","sleeps","slept"],["There aren't ___ eggs left.","any","some","much"],["This bag is ___ than that one.","heavier","heavy","heaviest"],["I have lived here ___ 2020.","since","for","from"],["We ___ visit Grandma tomorrow.","will","did","have"],["He is afraid ___ spiders.","of","with","at"]],
+build:["My brother likes to read comic books","We should keep our classroom clean","The children are playing in the park","I did my homework before dinner","Recycling helps to protect the environment"]},
+"SPM":{
+vocab:[["beneficial","having a good effect"],["inevitable","certain to happen"],["detrimental","causing harm"],["perseverance","continuing despite difficulty"],["alleviate","to make a problem less severe"],["crucial","extremely important"],["diverse","very different from each other"],["advocate","to publicly support"]],
+grammar:[["If I ___ harder, I would have passed.","had studied","studied","have studied"],["The report ___ by Friday.","must be submitted","must submit","must be submit"],["Neither of the answers ___ correct.","is","are","were"],["She suggested ___ a break.","taking","to take","take"],["___ it rained, the match continued.","Although","Despite","Because"],["By next June, we ___ school.","will have finished","have finished","will finishing"],["The man ___ car was stolen called the police.","whose","who","which"],["He is used to ___ up early.","waking","wake","woke"]],
+build:["Not only is exercise healthy but it is also enjoyable","Social media has changed the way we communicate","Students should be encouraged to manage their time wisely","In my opinion reading widely improves writing skills","Had I known earlier I would have helped you"]}};
+
+const NAMES={vocab:"Word meanings",grammar:"Grammar choice",build:"Build a sentence"};
+let level="Year 8",game="vocab",qs,i,score;
+const $=id=>document.getElementById(id);
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function el(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function best(v){try{const k="wp-"+level+game;if(v>(+localStorage[k]||0))localStorage[k]=v;return +localStorage[k]||0}catch(e){return v||0}}
+function menu(){
+ for(const [box,list,cur,set] of [["levels",Object.keys(DATA),level,k=>level=k],["games",Object.keys(NAMES),game,k=>game=k]]){
+  $(box).textContent="";
+  list.forEach(k=>{const b=el("button",NAMES[k]||k,$(box));b.setAttribute("aria-pressed",k===cur);b.onclick=()=>{set(k);start()}});
+ }
+}
+function start(){menu();qs=shuffle(DATA[level][game]).slice(0,5);i=score=0;show()}
+function show(){
+ const p=$("play");p.textContent="";
+ if(i===qs.length){
+  el("p",`You scored ${score} out of ${qs.length}. Best on this device: ${best(score)}.`,p,"q");
+  el("button","Play again",p).onclick=start;return}
+ el("p",`Question ${i+1} of ${qs.length}. Score: ${score}`,p);
+ const q=qs[i];
+ if(game==="build")return build(p,q);
+ const vocab=game==="vocab",answer=q[1];
+ el("p",vocab?`What does “${q[0]}” mean?`:q[0],p,"q");
+ const opts=vocab?[answer,...shuffle(DATA[level].vocab.filter(v=>v!==q)).slice(0,2).map(v=>v[1])]:q.slice(1);
+ const box=el("div","",p,"stack");
+ shuffle(opts).forEach(o=>el("button",o,box).onclick=()=>{
+  box.querySelectorAll("button").forEach(b=>b.disabled=true);
+  finish(p,o===answer,answer)});
+}
+function build(p,sentence){
+ el("p","Tap the words in the correct order.",p,"q");
+ const out=el("div","",p,"row"),bank=el("div","",p,"row");
+ const words=sentence.split(" ");let done=false;
+ shuffle(words).forEach(w=>{const b=el("button",w,bank);b.onclick=()=>{
+  if(done)return;
+  (b.parentNode===bank?out:bank).append(b);
+  if(!bank.children.length){done=true;finish(p,[...out.children].map(x=>x.textContent).join(" ")===sentence,sentence)}
+ }});
+}
+function finish(p,right,answer){
+ if(right)score++;
+ el("p",right?"✓ Correct!":`✗ Not quite. Answer: ${answer}`,p,right?"ok":"bad");
+ const n=el("button",i+1===qs.length?"See my score":"Next question",p);
+ n.onclick=()=>{i++;show()};n.focus();
+}
+start();
+</script>
+</body>
+</html>
