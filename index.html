@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wiseacademy English Practice</title>
+<meta name="claude:search" content="English grammar and rational cloze practice tests with instant marking. Students send a result line to their teacher, who pastes it into a progress tracker. Styled like a ruled exam paper.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--card:#fff;--ink:#172447;--line:#c9d4ea;--accent:#2446a8;--on:#fff;--ok:#17703f;--no:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10172b;--card:#18213a;--ink:#e8edfa;--line:#354366;--accent:#9db4ff;--on:#10172b;--ok:#6fd69b;--no:#ff9b93}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10172b;--card:#18213a;--ink:#e8edfa;--line:#354366;--accent:#9db4ff;--on:#10172b;--ok:#6fd69b;--no:#ff9b93}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",sans-serif}
+main{max-width:44rem;margin:auto;padding:1.2rem}
+h1,h2{font-family:Literata,serif;line-height:1.25}
+h1{border-bottom:3px double var(--accent);padding-bottom:.4rem}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.45rem .7rem;max-width:100%}
+button{cursor:pointer}
+.main{background:var(--accent);color:var(--on)}
+nav{display:flex;gap:.5rem;flex-wrap:wrap}
+.q{border-bottom:1px solid var(--line);padding:.7rem 0}
+textarea{width:100%;box-sizing:border-box;min-height:6rem}
+fieldset.q{border:0;border-bottom:1px solid var(--line);margin:0;padding:.7rem 0}fieldset label{display:block;padding:.2rem 0}legend{font-weight:700}
+.ok{color:var(--ok)}.no{color:var(--no)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:.4rem;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>Wiseacademy English Practice</h1>
+<div id="app"></div>
+</main>
+<script>
+// each question: [text, "correct|wrong|wrong|wrong", skill, reason]
+const T={
+y8g:{n:"Junior Level grammar",q:[
+["She ___ to school every day.","walks|walk|walking|walked","Tenses","A daily habit takes the present simple."],
+["We ___ dinner when the lights went out.","were having|have|are having|has had","Tenses","An action in progress in the past."],
+["The keys are ___ the table.","on|in|at|to","Prepositions","'On' is used for a surface."],
+["He has lived here ___ 2020.","since|for|from|during","Prepositions","'Since' goes with a starting point."],
+["I was tired, ___ I finished my homework.","but|because|or|unless","Conjunctions","The two ideas contrast."],
+["You ___ wear a helmet. It is the law.","must|might|could|would","Modals","'Must' shows obligation."],
+["If it rains, we ___ indoors.","will stay|stayed|would stay|staying","Conditionals","First conditional: if + present, will."],
+["If I ___ a bird, I would fly home.","were|am|will be|be","Conditionals","Second conditional for an imagined state."]]},
+spg:{n:"SPM grammar",q:[
+["Neither the teacher nor the pupils ___ aware of the change.","were|was|is|has been","Agreement","The verb agrees with the nearer subject."],
+["By next June, she ___ her course.","will have completed|completed|has completed|was completing","Tenses","Finished before a future time."],
+["He is accused ___ copying the essay.","of|for|with|to","Prepositions","'Accused of' is fixed."],
+["___ the heavy rain, the match continued.","Despite|Although|Even|However","Conjunctions","'Despite' is followed by a noun."],
+["You ___ have told me. I could have helped.","should|must|can|will","Modals","'Should have' for a missed action."],
+["If they had left earlier, they ___ the bus.","would have caught|will catch|would catch|caught","Conditionals","Third conditional."],
+["The report ___ by the committee yesterday.","was approved|approved|has approved|is approving","Passive voice","Past passive."],
+["The man ___ car was stolen called the police.","whose|who|whom|which","Relative pronouns","'Whose' shows possession."]]}
+};
+const SK={T:"Tenses",P:"Prepositions",V:"Vocabulary",C:"Conjunctions",L:"Linkers",W:"Word forms",A:"Agreement",M:"Modals",R:"Relative pronouns",O:"Collocations",Q:"Quantifiers"};
+const add=(id,n,p,a)=>T[id]={n,p,q:a.trim().split("\n").map((x,i)=>{const [o,s,w]=x.split(";");return["Gap "+(i+1),o,SK[s],w]})};
+add("y8c","Junior Level: Recycling","Many towns now ask people to recycle. Instead of throwing everything (1), families separate paper, glass and plastic. This (2) reduces the rubbish sent to landfills. Some people find it (3) at first, but it soon becomes a habit. Schools can help (4) teaching pupils why it matters. Last year, our school (5) three coloured bins near the canteen. Each bin is used (6) a different material. The pupils (7) collect the most are praised at assembly. We were surprised by how (8) paper we had wasted before. Now we print on both sides (9) the page. Old bottles can (10) be turned into plant pots. My brother, (11) is only six, already knows which bin to use. There is still (12) to learn, of course. (13) everyone does a little, our streets will be cleaner. We should all (14) responsibility for the place (15) we live.",`
+away|up|off|out;V;'Throw away' means discard.
+greatly|great|greatness|greater;W;An adverb modifies 'reduces'.
+troublesome|trouble|troubling to|troubled;W;An adjective is needed.
+by|for|with|at;P;'By + -ing' shows method.
+placed|places|placing|has place;T;Past simple with 'last year'.
+for|to|of|at;P;'Used for' a purpose.
+who|which|whose|whom;R;'Who' is the subject for people.
+much|many|few|several;Q;'Paper' is uncountable.
+of|in|at|from;P;'Sides of the page'.
+also|too much|as|either;L;'Also' adds a point.
+who|which|that|whom;R;A non-defining clause about a person.
+much|many|a few|several;Q;'There is much to learn'.
+If|Unless|Although|Until;C;It gives a condition.
+take|make|do|give;O;We 'take responsibility'.
+where|which|who|when;R;'Where' refers to a place.`);
+add("y8c2","Junior Level: A healthy morning","Breakfast is often called the most important meal of the day. After a long night (1) food, the body needs energy. Pupils (2) skip breakfast may feel tired in class. They often find it hard to (3) attention. A simple meal, (4) as bread and eggs, is enough. It is (5) to choose water or milk than a sugary drink. Fruit (6) also a good choice because it contains vitamins. My mother always (7) that a hurried meal is better than none. Last week, I (8) up late and left without eating. By ten o'clock, I was (9) hungry that I could not think. Since then, I (10) my alarm fifteen minutes earlier. This gives me time (11) eat properly. You (12) not cook anything special. (13) you have only a banana, it will help. Try it (14) a week and notice the (15).",`
+without|except|beyond|against;P;'Without food' means having none.
+who|which|whom|whose;R;'Who' is the subject for people.
+pay|make|do|take in;O;We 'pay attention'.
+such|so|same|like;L;'Such as' gives an example.
+better|good|best|well;W;'Than' needs a comparative.
+is|are|were|be;A;'Fruit' is singular here.
+says|say|saying|have said;A;Singular subject, habit.
+woke|wake|waking|have woken;T;Past simple with 'last week'.
+so|such|too|very;C;'So ... that' shows result.
+have set|set to|am set|setting;T;'Since' takes the present perfect.
+to|for|of|at;W;'Time to' is followed by a verb.
+need|needs|needing|are;M;'You need not' means it is unnecessary.
+Even if|Unless|Whereas|Despite;C;It means 'also in the case that'.
+for|since|until|by;P;'For' shows duration.
+difference|different|differ|differently;W;A noun follows 'the'.`);
+add("y8c3","Junior Level: The class library","Last month our class decided to start a small library. Each pupil (1) one book from home. We (2) the books by subject and made a list. Now anyone can borrow a book (3) a week. The only rule is that it must be returned in good (4). Two monitors are (5) charge of the records. They write down the name of the (6) and the date. At first, there (7) only thirty books. Our teacher was so pleased (8) our effort that she gave us a shelf. She also donated (9) old magazines. (10) the collection is small, it is very popular. I have just finished a story (11) a brave girl. It was (12) exciting that I read it twice. Since the library opened, many of us (13) reading more. We hope (14) add more titles next term. Perhaps other classes will follow our (15).",`
+brought|bring|brings|bringing;T;Past action.
+arranged|arrested|arrived|argued;V;'Arranged' means put in order.
+for|since|at|by;P;'For' shows how long.
+condition|position|situation|suggestion;V;'In good condition'.
+in|on|at|under;P;'In charge of' means responsible.
+borrower|borrow|borrowing|borrowed;W;A noun for a person.
+were|was|is|be;A;Plural 'books', past time.
+with|of|for|to;P;'Pleased with'.
+some|any|much|a;Q;'Some' in a positive statement.
+Although|Because|Unless|So;C;It shows contrast.
+about|on top|for|with;P;A story 'about' someone.
+so|such|too|very;C;'So ... that' shows result.
+have started|starting|starts|has started;T;Present perfect; plural subject.
+to|for|of|with;W;'Hope to' + verb.
+example|sample|model of|copy of;O;We 'follow an example'.`);
+add("y8c4","Junior Level: Saving water","Water is something we use every day, yet we often waste it. A dripping tap can lose many litres (1) a week. We should turn off the tap (2) brushing our teeth. Some families collect rainwater (3) water their plants. Washing a car with a hose uses far (4) water than using a bucket. At home, my father (5) a leaking pipe yesterday. If he had ignored it, our bill (6) have risen. Children can help (7) reporting leaks to adults. A short shower is (8) than a long bath. Many rivers (9) polluted by rubbish. (10) a river is dirty, cleaning the water costs more. We must not throw waste (11) drains. Our science teacher asked us (12) a poster about this. Mine shows a fish (13) is crying. If we (14) careless, there may not be enough in dry months. Every drop (15).",`
+in|on|at|to;P;'In a week' means over that period.
+while|during|unless|despite;C;'While' can precede an -ing verb.
+to|for|so|by;W;'To + verb' shows purpose.
+more|most|many|much;Q;'Far more ... than'.
+repaired|repairs|repairing|has repaired;T;Past simple with 'yesterday'.
+would|will|can|shall;M;Third conditional.
+by|for|to|at;P;'By + -ing' shows method.
+better|good|best|well;W;'Than' needs a comparative.
+are|is|was being|has been;A;Plural 'rivers'.
+When|Unless|Although|Whereas;C;It means whenever that happens.
+into|onto|at|over;P;'Into' shows movement inside.
+to draw|drawing|draw|drew;W;'Asked us to' + verb.
+that|whom|whose|what;R;'That' refers to the fish.
+remain|will remain|remaining|remains;T;Present simple in the if-clause.
+counts|count|counting|are counting;A;'Every drop' is singular.`);
+add("spc","SPM: Artificial intelligence","Artificial intelligence is changing how students learn. Online tools can explain a topic (1) seconds, which makes help more (2) than before. A pupil (3) is shy can ask questions without fear. (4), relying on these tools too much may weaken the ability to think. Some students copy answers without (5) them. As a (6), they struggle in examinations. There is also the problem (7) accuracy. A system may give a wrong answer with great (8). Teachers therefore encourage pupils to (9) every claim. They (10) also design tasks that require personal opinions. (11) used wisely, technology can support revision. It can, (12) instance, create practice questions. Parents, too, have a part to (13). The aim is to treat it as a guide (14) than a replacement for (15).",`
+within|since|until|during;P;'Within seconds'.
+accessible|access|accessing|accessibly;W;An adjective follows 'more'.
+who|which|whom|whose;R;Subject relative for a person.
+However|Therefore|Moreover|Similarly;L;It introduces a contrast.
+understanding|understand|understood|to understand;W;'Without' + -ing.
+result|reason|cause|effect of;L;'As a result'.
+of|for|to|at;P;'The problem of'.
+confidence|confident|confidently|confide;W;A noun follows 'great'.
+verify|invent|ignore|imitate;V;Verify means check.
+may|ought|need to be|has;M;'May' shows possibility.
+If|Unless|Despite|Whether;C;'If used wisely'.
+for|in|at|by;L;'For instance'.
+play|do|make|give;O;'A part to play'.
+rather|other|more|better;L;'Rather than'.
+effort|affect|afford|offer;V;'Effort' means hard work.`);
+add("spc2","SPM: Volunteering","Volunteering offers young people far more (1) a certificate. By helping at a shelter or cleaning a beach, they (2) skills that textbooks rarely teach. Many discover that they are capable (3) leading a team. They also learn to communicate with people (4) backgrounds differ from their own. Such experiences can (5) their confidence. (6), some students join only to impress others. Even so, the experience often (7) a lasting impression. A friend of mine (8) at an old folks' home since January. At first, she was (9) to talk to the residents. Now she looks forward (10) her visits. Schools could do more to (11) participation. (12) example, they might invite charities to speak. Activities should be voluntary, (13) forcing students may cause resentment. When people choose to help, they are more (14) to continue. The community, in (15), benefits greatly.",`
+than|then|as|over;L;'More than'.
+acquire|require|inquire|enquire;V;Acquire means gain.
+of|to|for|in;P;'Capable of'.
+whose|who|whom|which;R;'Whose' shows possession.
+boost|boast|burst|bloom;V;Boost means increase.
+Admittedly|Consequently|Likewise|Furthermore;L;It concedes a point.
+leaves|does|takes|gives in;O;'Leave an impression'.
+has been volunteering|volunteers|is volunteering|volunteered;T;'Since' needs a perfect tense.
+reluctant|reluctance|reluctantly|relying;W;An adjective follows 'was'.
+to|for|at|of;P;'Look forward to'.
+encourage|discourage|prevent|forbid;V;The aim is more participation.
+For|As|By|In;L;'For example'.
+as|unless|although|whereas;C;'As' gives the reason.
+likely|like|likeness|liking;W;'More likely to'.
+turn|return of|change|order to;L;'In turn'.`);
+add("spc3","SPM: Screen time","Smartphones have become part of daily life, (1) it easy to lose track of time. Research suggests that using screens late at night can (2) sleep. As a result, students may find it hard to (3) attention in class. Some check their phones every few minutes (4) there is no new message. This habit is difficult to (5). Parents are advised to set limits, but these work best when children (6) the reasons. Adults should also lead (7) example. It is unfair to scold a child (8) scrolling at dinner oneself. Banning phones altogether is (9) to succeed. After all, many assignments (10) online. A more (11) approach is to agree on screen-free hours. During these periods, families (12) play games or talk. (13) the first few days may be difficult, most people adjust. They often realise how (14) time they had been losing. Small changes can lead (15) lasting benefits.",`
+making|made|makes|to made;W;An -ing clause gives the result.
+disrupt|erupt|corrupt|bankrupt;V;Disrupt means disturb.
+pay|give in|make|do;O;'Pay attention'.
+even when|so that|unless|because of;C;It shows the habit has no cause.
+break|broke|broken|breaking;W;Base verb after 'to'.
+understand|will understand|understanding|to understand;T;Present simple after 'when'.
+by|with|from|to;P;'Lead by example'.
+while|during|despite|unless;C;'While' + -ing.
+unlikely|unlike|dislike|unlikeable;W;'Unlikely to'.
+are done|do|is done|are doing;A;Plural passive.
+realistic|reality|realise|really;W;An adjective describes 'approach'.
+can|ought|used|need to be;M;'Can' shows possibility.
+Although|Because|Unless|Despite;C;Contrast with a full clause.
+much|many|few|several;Q;'Time' is uncountable.
+to|for|at|into;P;'Lead to'.`);
+add("spc4","SPM: Public transport","Cities that invest in public transport enjoy several benefits. Fewer cars on the road means (1) congestion and cleaner air. Trains and buses are also (2) for people who cannot drive. (3), they help families save money on fuel and parking. However, a system will only attract passengers (4) it is reliable. Services that arrive late soon lose the public's (5). Many commuters also complain (6) crowded carriages. Another difficulty is the distance (7) homes and stations. Without feeder buses, people (8) prefer to drive. Some governments (9) fares in recent years. This has (10) more residents to try the service. Yet price alone is not (11). Stations need to be safe and well lit, (12) at night. Planners must therefore consider comfort (13) well as cost. The money (14) on better networks is rarely wasted. It is an investment from (15) future generations will gain.",`
+less|fewer|few|least;Q;'Congestion' is uncountable.
+essential|essence|essentially|essentials of;W;An adjective is needed.
+Moreover|However|Instead|Otherwise;L;It adds a benefit.
+if|unless|whereas|despite;C;It states a condition.
+trust|truth|trusty|faithful;V;To lose someone's trust.
+about|on|for|with;P;'Complain about'.
+between|among|within|through;P;'Between' two places.
+will|have|are|ought;M;A likely result.
+have reduced|reduces|are reducing to|was reduced;T;'In recent years' takes present perfect.
+encouraged|avoided|suggested|prevented;V;'Encouraged residents to'.
+enough|too|very|such;Q;'Not enough' means insufficient.
+especially|special|speciality|specially made;W;An adverb meaning 'particularly'.
+as|so|too|also;L;'As well as'.
+spent|spend|spending|spends;W;Past participle: money that is spent.
+which|that|whom|where;R;'From which'.`);
+add("y8c5","Junior Level: Plastic in the sea","Every year, millions of tonnes of plastic end up in the ocean. Much of it (1) from towns far from the coast. Rain washes rubbish (2) drains and rivers. Sea turtles often (3) plastic bags for jellyfish. Once swallowed, the plastic can (4) them very ill. Smaller pieces are even (5) to remove. Fish eat them, and these pieces may later (6) our dinner tables. Many countries (7) started to take action. Some shops now charge customers (8) plastic bags. Students can help, (9). We can bring our own bottles (10) of buying new ones. We can also join a beach clean-up (11) the holidays. Last June, my class (12) over fifty kilograms of rubbish. It was tiring, (13) we felt proud. If everyone made a small effort, the sea (14) be much cleaner. The choice is (15).",`
+comes|come|coming|to come;A;'Much of it' is singular.
+into|onto|at|among;P;'Into' shows movement inside.
+mistake|miss|misuse|misplace;V;'Mistake A for B'.
+make|do|give|cause to;O;'Make them ill'.
+harder|hard|hardest|hardly;W;'Even' + comparative.
+reach|arrive|come|go;V;'Reach' takes a direct object.
+have|has|is|are;A;Plural subject.
+for|to|of|with;P;'Charge someone for something'.
+too|either|neither|so;L;'Too' means also.
+instead|in place|rather|apart;L;'Instead of'.
+during|while|since|between;P;'During' + noun.
+collected|collects|has collected|collecting;T;Past simple with 'last June'.
+but|because|unless|or;C;It shows contrast.
+would|will|is|can;M;Second conditional.
+ours|our|us|we;W;A possessive pronoun is needed.`);
+add("y8c6","Junior Level: Getting enough sleep","Doctors say that teenagers need about eight to ten hours of sleep. However, many of us get far (1) than that. Homework, games and messages keep us (2) until late. The next morning, it is difficult (3) concentrate. Lack of sleep also affects our (4). We may get angry (5) small things. Sleep is the time (6) the brain stores what we have learnt. So staying up all night before a test is not a (7) idea. There are simple ways to sleep (8). First, go to bed at the same time (9) day. Second, put your phone (10) an hour before bedtime. Third, avoid drinks (11) contain caffeine. My cousin tried this (12) month. At first, she found it (13) to stop scrolling. Now she wakes up feeling (14). Perhaps we should all (15) it a try.",`
+less|fewer|little|least;Q;'Far less than' an amount.
+awake|wake|waking up to|woke;W;'Keep us awake'.
+to|for|of|in;W;'Difficult to' + verb.
+mood|mode|mould|moon;V;'Mood' means how we feel.
+about|for|to|from;P;'Angry about something'.
+when|which|who|where;R;'Time when'.
+good|well|best of|goodness;W;An adjective before 'idea'.
+better|good|best|more good;W;A comparative adverb.
+every|all|each of|many;Q;'Every day'.
+away|off from|out of|apart from;V;'Put away' means stop using.
+that|who|whose|what;R;'That' refers to drinks.
+last|past of|ago|before;T;'Last month'.
+hard|hardly|harden|hardness;W;'Found it' + adjective.
+refreshed|refresh|refreshing to|refreshment;W;'Feeling refreshed'.
+give|make|take|do;O;'Give it a try'.`);
+add("spc5","SPM: Climate change","Climate change is no longer a distant threat. In many parts of the world, people are already (1) its effects. Floods have become more frequent, (2) long droughts have damaged crops. Scientists largely (3) that human activity is the main cause. The burning of fossil fuels (4) gases that trap heat. (5) governments have promised to cut emissions, progress has been slow. Part of the difficulty (6) in the cost of changing energy systems. Developing nations argue that richer countries should (7) a larger share of the burden. Individuals, meanwhile, often feel (8). Yet their choices do (9) a difference. Saving electricity and wasting less food are two (10). Young people have also been (11) in raising awareness. Their campaigns have (12) leaders to listen. (13) no single action will solve the problem, doing nothing is not an (14). The longer we delay, the (15) the price will be.",`
+experiencing|experimenting|expecting to|expiring;V;To experience is to go through.
+while|despite|during|unless;C;'While' joins two contrasting facts.
+agree|accept of|consent|approve of;V;'Agree that'.
+releases|release|releasing|have released;A;The subject 'burning' is singular.
+Although|Despite|However|Because;C;Contrast with a clause.
+lies|lays|lie|is lain;A;'Lies in' means is found in.
+bear|bare|born|beer;V;'Bear the burden'.
+powerless|powerful|power|powerfully;W;An adjective meaning unable to act.
+make|do|give|take;O;'Make a difference'.
+examples|samples|models of|copies;V;'Two examples'.
+active|action|actively|activate;W;An adjective after 'been'.
+urged|insisted|suggested|demanded;V;'Urge someone to do'.
+While|Unless|Despite|Whereas if;C;'While' means although.
+option|opinion|opposition|operation;V;'Not an option'.
+higher|high|highest|highly;W;'The longer ..., the higher'.`);
+add("spc6","SPM: Online scams","Online scams have become increasingly common. Criminals often pretend to be bank officers or police in order to (1) their victims. A typical caller claims that there is a problem (2) your account. He then insists that you act (3). This sense of urgency leaves little time to think. Victims may (4) up losing their life savings. Anyone can be fooled, (5) age or education. Fortunately, there are ways to protect (6). Never share a password or a one-time code with (7). If a message seems too good to be true, it (8) is. It is wise to (9) the information through an official number. Banks, (10) their part, have introduced extra security checks. These may be (11), but they are worthwhile. Families should also talk openly, (12) that older relatives know the warning signs. Someone who has been cheated should report it (13) delay. Feeling ashamed only (14) the criminals. Staying alert is our best (15).",`
+deceive|receive|perceive|conceive;V;To deceive is to trick.
+with|of|to|by;P;'A problem with'.
+immediately|immediate|immediacy|most immediate;W;An adverb describes 'act'.
+end|turn|give|make;V;'End up' + -ing.
+regardless of|in spite|despite of|instead of;L;It means age does not matter.
+yourself|you|yours|your;W;A reflexive pronoun.
+anyone|someone else only|no one|none;Q;'Never ... with anyone'.
+probably|probable|probability|improbably not;W;An adverb before 'is'.
+verify|vary|terrify|simplify;V;Verify means check.
+for|on|in|at;L;'For their part'.
+inconvenient|inconvenience|inconveniently|convenient to;W;An adjective after 'be'.
+so|such|as|even;C;'So that' shows purpose.
+without|except|unless|besides;P;'Without delay'.
+helps|help|helping|have helped;A;A singular -ing subject.
+defence|defend|defensive|defender;W;A noun after 'best'.`);
+// Paste your Google web app address (it ends in /exec) between the quotes.
+const SCRIPT_URL="";
+const app=document.getElementById("app"),KEY="wa-records";
+const el=(t,x,p=app)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;p.append(e);return e};
+const opts=q=>q[1].split("|").sort((a,b)=>a.localeCompare(b));
+let mem="";
+const load=()=>{try{return localStorage.getItem(KEY)||mem}catch(e){return mem}};
+const save=v=>{mem=v;try{localStorage.setItem(KEY,v);return true}catch(e){return false}};
+
+function student(){
+ app.textContent="";el("h2","Take a test");
+ const get=(k)=>{try{return localStorage.getItem(k)}catch(e){return null}};
+ const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const name=el("input");name.placeholder="Your full name";name.setAttribute("aria-label","Your full name");
+ const lv=el("select");lv.setAttribute("aria-label","Your level");
+ el("option","Junior Level",lv).value="y8c";el("option","SPM",lv).value="spc";
+ const go=el("button","Give me a passage");go.className="main";
+ const det=el("details");el("summary","I have a test code from my teacher",det);
+ const code=el("textarea",null,det);code.setAttribute("aria-label","Test code");
+ const open=el("button","Open teacher's test",det),note=el("p",null,det);
+ const box=el("div");
+ const lock=x=>{go.disabled=lv.disabled=x};
+ let fromCode=false;
+ const draw=id=>{
+  box.textContent="";const t=T[id],isCode=fromCode;fromCode=false;lock(true);el("h2",t.n,box);
+  if(t.p)el("p",t.p,box);
+  const rows=t.q.map((q,i)=>{const d=el("fieldset",null,box);d.className="q";el("legend",t.p?q[0]:i+1+". "+q[0],d);
+   const rs=opts(q).map(o=>{const l=el("label",null,d),r=el("input",null,l);r.type="radio";r.name="q"+i;r.value=o;l.append(" "+o);return r});
+   return[d,rs,q]});
+  const b=el("button","Mark my answers",box);b.className="main";
+  const msg=el("p",null,box);
+  b.onclick=()=>{
+   const who=name.value.replace(/\|/g," ").trim();
+   const picked=rows.map(r=>r[1].find(x=>x.checked));
+   if(!who||picked.some(x=>!x)){msg.textContent="Type your name and answer every question first.";return}
+   let bits="";
+   rows.forEach(([d,rs,q],i)=>{const right=q[1].split("|")[0],ok=picked[i].value===right;bits+=ok?1:0;rs.forEach(r=>r.disabled=true);
+    el("div",(ok?"Correct. ":"Answer: "+right+". ")+q[3],d).className=ok?"ok":"no"});
+   b.disabled=true;if(!isCode)put("wa-now","");lock(!!get("wa-now"));
+   const clean=x=>x.replace(/[|,\n]/g," ");
+   const line=[who,id,new Date().toLocaleDateString("en-CA"),bits,clean(t.n),t.q.map(q=>clean(q[2])).join(",")].join("|");
+   msg.textContent="Score: "+(bits.split("1").length-1)+" / "+t.q.length+". Send the line below to your teacher.";
+   const out=el("textarea",null,box);out.value=line;out.readOnly=true;
+   const c=el("button","Copy result",box);
+   c.onclick=()=>{out.select();navigator.clipboard.writeText(line).then(()=>c.textContent="Copied",()=>c.textContent="Press and hold the line to copy")};
+  };
+ };
+ const unpack=raw=>{const t=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw.replace(/\s/g,"")),c=>c.charCodeAt(0))));
+  if(!t.n||!t.q.length||!t.q.every(q=>q.length===4&&q.every(x=>typeof x==="string")))throw 0;return t};
+ go.onclick=async()=>{
+  lock(true);note.textContent="";box.textContent="Finding a passage...";
+  if(SCRIPT_URL){try{
+    const seen=(get("wa-seen")||"").split(",").filter(Boolean);
+    const r=await(await fetch(SCRIPT_URL+"?level="+lv.value+"&done="+seen.join(","))).json();
+    if(r.test){T.c=unpack(r.test);put("wa-seen",[...seen,r.code].slice(-200).join(","));put("wa-now",JSON.stringify(T.c));draw("c");return}
+  }catch(e){}}
+  const all=Object.keys(T).filter(k=>k.startsWith(lv.value));
+  let done=(get("wa-done")||"").split(",");
+  let pool=all.filter(k=>!done.includes(k));
+  if(!pool.length){pool=all;done=done.filter(k=>!all.includes(k));put("wa-seen","")}
+  const id=pool[Math.random()*pool.length|0];
+  put("wa-done",[...done,id].join(","));put("wa-now",id);draw(id);
+ };
+ open.onclick=async()=>{try{
+   let raw=code.value.trim();
+   const at=raw.indexOf("eyJ");
+   if(at>=0)raw=raw.slice(at).split(/\s+(?=eyJ)/)[0];
+   raw=raw.replace(/[^A-Za-z0-9+\/=]/g,"");
+   if(raw.length===8){
+    if(!SCRIPT_URL){note.textContent="Short codes are not set up on this page yet.";return}
+    note.textContent="Finding your test...";open.disabled=true;
+    try{const r=await(await fetch(SCRIPT_URL+"?code="+encodeURIComponent(raw.toUpperCase()))).json();raw=(r.test||"").replace(/\s/g,"")}
+    catch(e){note.textContent="Could not connect. Check your internet and try again.";return}
+    finally{open.disabled=false}
+    if(!raw){note.textContent="No test has that code. Check it and try again.";return}
+   }
+   const t=unpack(raw);
+   T.c=t;note.textContent="Test opened below.";fromCode=true;draw("c");box.scrollIntoView&&box.scrollIntoView();
+  }catch(e){const n=code.value.replace(/\s/g,"").length;note.textContent=code.value.includes("|")?"That is a result line, not a test code.":code.value.includes("eyJ")?"Only part of the code arrived ("+n+" characters). Copy it again with the Copy button.":"That is not a test code. A long code starts with eyJ."}};
+ const pick=location.hash.slice(1);
+ if(T[pick]&&T[pick].p){go.hidden=lv.hidden=det.hidden=true;fromCode=true;draw(pick);return}
+ const now=get("wa-now");
+ if(now&&now[0]==="{"){try{T.c=JSON.parse(now);if(T.c.lv)lv.value=T.c.lv;draw("c")}catch(e){}}
+ else if(now&&T[now]){lv.value=now.slice(0,3);draw(now)}
+}
+
+function parse(text){
+ return text.split("\n").map(l=>{const f=l.trim().split("|");if(f.length<4)return null;
+  const [who,id,date,bits]=f,b=id!=="c"&&T[id];
+  const title=f[4]||b&&b.n,skills=f[5]||b&&b.q.map(q=>q[2]).join(",");
+  const name=who.split(/[\]:]/).pop().trim();
+  return name&&title&&skills&&/^\d{4}-\d\d-\d\d$/.test(date)&&/^[01]+$/.test(bits)&&skills.split(",").length===bits.length?[name,id,date,bits,title,skills]:null}).filter(Boolean);
+}
+
+function teacher(){
+ app.textContent="";el("h2","Student progress");
+ el("p","Paste the result lines your students sent, one per line. Records stay in this browser on this device.");
+ const inp=el("textarea");inp.setAttribute("aria-label","Result lines");
+ const add=el("button","Add results");add.className="main";const msg=el("p");const view=el("div");
+ const show=()=>{
+  view.textContent="";const recs=parse(load());
+  if(!recs.length){el("p","No results yet.",view);return}
+  const by={};recs.forEach(r=>(by[r[0].toLowerCase()]??=[]).push(r));
+  Object.values(by).forEach(list=>{
+   list.sort((a,b)=>a[2].localeCompare(b[2]));
+   el("h2",list[0][0],view);
+   const w=el("div",null,view);w.className="scroll";const tb=el("table",null,w);
+   const head=el("tr",null,tb);["Date","Test","Score"].forEach(h=>el("th",h,head));
+   const sk={};
+   list.forEach(([,,date,bits,title,skills])=>{const tr=el("tr",null,tb);el("td",date,tr);el("td",title,tr);
+    el("td",Math.round(100*(bits.split("1").length-1)/bits.length)+"%",tr);
+    skills.split(",").forEach((k,i)=>{const s=sk[k]??=[0,0];s[0]+=+bits[i];s[1]++})});
+   const weak=Object.entries(sk).filter(([,v])=>v[0]/v[1]<.7).map(([k,v])=>k+" ("+v[0]+"/"+v[1]+")");
+   el("p",weak.length?"Needs practice: "+weak.join(", "):"No skill is below 70%.",view);
+  });
+  el("h2","Backup",view);el("p","Copy this and keep it somewhere safe.",view);
+  const bk=el("textarea",null,view);bk.value=load();bk.readOnly=true;bk.setAttribute("aria-label","Backup");
+ };
+ add.onclick=()=>{
+  const have=new Set(parse(load()).map(r=>r.join("|")));const found=parse(inp.value);let n=0;
+  found.forEach(r=>{const l=r.join("|");if(!have.has(l)){have.add(l);n++}});
+  const kept=save([...have].join("\n"));
+  msg.textContent=found.length?n+" new result(s) added."+(kept?"":" This browser could not save them, so keep a copy."):"No valid result line found.";
+  if(found.length)inp.value="";show();
+ };
+ show();
+ el("h2","Class links");el("p","Send one link to the whole class so everyone gets the same passage.");
+ for(const k in T)if(T[k].p&&k!=="c"){
+  const url=location.href.split("#")[0]+"#"+k,d=el("p",T[k].n+" ");
+  const c=el("button","Copy link",d);
+  c.onclick=()=>navigator.clipboard.writeText(url).then(()=>c.textContent="Copied",()=>{el("input",null,d).value=url});
+ }
+}
+// Teacher progress opens only when the address ends in #teacher
+const route=()=>location.hash==="#teacher"?teacher():student();
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
